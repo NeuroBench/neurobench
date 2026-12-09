@@ -1,0 +1,142 @@
+{
+  "benchmark": "NeuroBench Mackey\u2013Glass, tau=17",
+  "dataset_revision": "0940feefb81e1ed7de10d9823ba838b35776267a",
+  "archive_sha256": "5e7c2b62a5135b744e7b49f103f58a2d74c70fe2dae67890cd5f93a6110fdf7c",
+  "data_license": "CC BY 4.0",
+  "target": "Autonomous scalar forecast",
+  "validation_offsets": [
+    0,
+    50,
+    100,
+    150,
+    200
+  ],
+  "train_pairs_per_validation_window": 350,
+  "forecast_points_per_validation_window": 200,
+  "validation_point_bounds": [
+    0,
+    751
+  ],
+  "first_public_test_target_index": 751,
+  "selection_rule": "Minimum mean validation sMAPE",
+  "baseline_12_point_mean_validation_smape": 0.04373868170008621,
+  "candidates": [
+    {
+      "substeps": 4,
+      "passes": 6,
+      "mean_smape": 0.005306010089886279,
+      "window_smape": [
+        0.006628697228820151,
+        0.005172662767952857,
+        0.003034004188954597,
+        0.008425974665401858,
+        0.003268711598301931
+      ]
+    },
+    {
+      "substeps": 8,
+      "passes": 3,
+      "mean_smape": 0.0002766757241536162,
+      "window_smape": [
+        0.00040047201239144586,
+        0.00017038584673870086,
+        0.0002523483517828568,
+        0.00013678685961620744,
+        0.00042338555023886985
+      ]
+    },
+    {
+      "substeps": 8,
+      "passes": 6,
+      "mean_smape": 0.0003385394424112307,
+      "window_smape": [
+        0.00042332277800180833,
+        0.00032514297984808434,
+        0.0001966723597455326,
+        0.0005359120700672195,
+        0.0002116470243935087
+      ]
+    },
+    {
+      "substeps": 8,
+      "passes": 9,
+      "mean_smape": 0.00033658465528094774,
+      "window_smape": [
+        0.00042159671079172164,
+        0.0003257007112973174,
+        0.00019369267458263175,
+        0.0005352588881975131,
+        0.0002066742915355547
+      ]
+    },
+    {
+      "substeps": 12,
+      "passes": 6,
+      "mean_smape": 6.145947228602199e-05,
+      "window_smape": [
+        7.67464853650266e-05,
+        5.657192113216708e-05,
+        3.776317096855484e-05,
+        9.494797214992688e-05,
+        4.1267811814434534e-05
+      ]
+    },
+    {
+      "substeps": 16,
+      "passes": 6,
+      "mean_smape": 2.384354944675473e-05,
+      "window_smape": [
+        2.97302105222644e-05,
+        2.005057383985883e-05,
+        1.6350008407107632e-05,
+        3.4832341188101014e-05,
+        1.8254613276441788e-05
+      ]
+    }
+  ],
+  "selected": {
+    "substeps": 16,
+    "passes": 6
+  },
+  "later_interval_audit": {
+    "dataset": "NeuroBench/mackey_glass",
+    "revision": "0940feefb81e1ed7de10d9823ba838b35776267a",
+    "archive_sha256": "5e7c2b62a5135b744e7b49f103f58a2d74c70fe2dae67890cd5f93a6110fdf7c",
+    "data_license": "CC BY 4.0",
+    "tau": 17,
+    "equation_family_prior": true,
+    "evaluation": "later_interval_audit",
+    "split_unit": "Chronological window; each fit uses only that window's observed prefix",
+    "held_out_unit": "Autonomous suffix of each window; shifted windows overlap",
+    "train_pairs": 750,
+    "test_points": 750,
+    "substeps": 16,
+    "reconstruction_passes": 6,
+    "mean_smape": 0.0017082064478666516,
+    "mean_model_footprint_bytes": 1160,
+    "neurobench_ops_scope": "Custom interpolation and integration; synaptic operations are unavailable",
+    "packages": {
+      "neurobench": "2.4.0",
+      "torch": "2.15.0",
+      "numpy": "2.5.5",
+      "scipy": "1.18.1",
+      "threadpoolctl": "3.8.0"
+    },
+    "windows": [
+      {
+        "offset": 1837,
+        "smape": 0.0017082064478666516,
+        "fit_parameters": [
+          6.472081259109494,
+          0.5253333647674865,
+          0.26266668625138323,
+          1.0000000036461498,
+          9.999999736172558
+        ],
+        "train_cost": 4.835356196039719e-14,
+        "footprint_bytes": 1160,
+        "rollout_state_bytes": 848
+      }
+    ]
+  }
+}

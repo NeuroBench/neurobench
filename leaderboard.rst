@@ -121,7 +121,11 @@ The table below highlights the performance of various methods, emphasizing their
 +----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+
 | Method   | Accuracy | Footprint | Connection Sparsity | Activation Sparsity | Dense  | Eff_MACs  | Eff_ACs | Date Submitted|
 +==========+==========+===========+=====================+=====================+========+===========+=========+===============+
+| DDE      | 0.0215   | 1160      | N/A                 | N/A                 | N/A    | N/A       | N/A     | Pending       |
++----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+
 | LSTM     | 13.37    | 4.90E5    | 0.0                 | 0.530               | 6.03E4 | 6.03E4    | 0       | 2024-01-17    |
 +----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+
 | ESN      | 14.79    | 2.81E5    | 0.876               | 0.0                 | 3.52E4 | 4.37E3    | 0       | 2024-01-17    |
 +----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+ 
+
+The delay differential equation (DDE) model uses the published Mackey--Glass equation family and estimates its five parameters from training data. See the `benchmark example and replay instructions <examples/mackey_glass/README.md#delay-model-with-observed-training-history>`__.

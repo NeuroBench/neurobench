@@ -1,0 +1,56 @@
+{
+  "dataset": "NeuroBench/mackey_glass",
+  "revision": "0940feefb81e1ed7de10d9823ba838b35776267a",
+  "data_license": "CC BY 4.0",
+  "archive_sha256": "5e7c2b62a5135b744e7b49f103f58a2d74c70fe2dae67890cd5f93a6110fdf7c",
+  "tau": 17,
+  "protocol": "750 chronological pairs, then 750 autonomous forecast points. Windows fit independently.",
+  "audit_offset": 1837,
+  "validation_folds_end_and_size": [
+    [
+      361,
+      180
+    ],
+    [
+      541,
+      210
+    ]
+  ],
+  "lag_candidates": [
+    8,
+    16
+  ],
+  "width_candidates": [
+    0.5,
+    1.25,
+    3.0
+  ],
+  "ridge_alphas": [
+    1e-10,
+    1e-06,
+    0.001
+  ],
+  "packages": {
+    "neurobench": "2.4.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "mean_smape": 0.05027407047467094,
+  "mean_footprint_bytes": 53576,
+  "windows": [
+    {
+      "offset": 1837,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.04643495155331072,
+        0.008482227864574757
+      ],
+      "test_smape": 0.05027407047467094,
+      "footprint_bytes": 53576
+    }
+  ]
+}

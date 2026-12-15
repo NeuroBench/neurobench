@@ -1,0 +1,404 @@
+{
+  "dataset": "NeuroBench/mackey_glass",
+  "revision": "0940feefb81e1ed7de10d9823ba838b35776267a",
+  "data_license": "CC BY 4.0",
+  "archive_sha256": "5e7c2b62a5135b744e7b49f103f58a2d74c70fe2dae67890cd5f93a6110fdf7c",
+  "tau": 17,
+  "protocol": "750 chronological pairs, then 750 autonomous forecast points. Windows fit independently.",
+  "audit_offset": null,
+  "validation_folds_end_and_size": [
+    [
+      361,
+      180
+    ],
+    [
+      541,
+      210
+    ]
+  ],
+  "lag_candidates": [
+    8,
+    16
+  ],
+  "width_candidates": [
+    0.5,
+    1.25,
+    3.0
+  ],
+  "ridge_alphas": [
+    1e-10,
+    1e-06,
+    0.001
+  ],
+  "packages": {
+    "neurobench": "2.4.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": "2.15.0",
+    "threadpoolctl": "3.8.0"
+  },
+  "mean_smape": 2.9281148144580182,
+  "mean_footprint_bytes": 67534.4,
+  "windows": [
+    {
+      "offset": 0,
+      "lags": 16,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.0025623014080019485,
+        0.0026577413567020376
+      ],
+      "test_smape": 2.948569668724455,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 37,
+      "lags": 16,
+      "width": 1.25,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.010235366867169079,
+        0.011364431255472431
+      ],
+      "test_smape": 3.422086265765498,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 75,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.0035489667847129966,
+        0.00491440989017246
+      ],
+      "test_smape": 1.6556370774250282,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 112,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.01909809560481743,
+        0.007156289817973305
+      ],
+      "test_smape": 1.0347334719376637,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 150,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.006009513925578697,
+        0.020727815343668243
+      ],
+      "test_smape": 0.4555511401356176,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 187,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.01422595101396567,
+        0.11330802611738226
+      ],
+      "test_smape": 2.391939502486263,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 225,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.019335476777066516,
+        0.17329627623981528
+      ],
+      "test_smape": 1.6410612559601732,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 262,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.010751814811118764,
+        0.012409966167164846
+      ],
+      "test_smape": 0.09024555742481434,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 300,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.012463438143853398,
+        0.019015783443614667
+      ],
+      "test_smape": 2.66244026422933,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 337,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.026173638893993947,
+        0.051195465525805464
+      ],
+      "test_smape": 2.7450072531798453,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 375,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.10093701256321816,
+        0.06423500839094295
+      ],
+      "test_smape": 1.014999207320272,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 412,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.09964740308229861,
+        0.001270998375937551
+      ],
+      "test_smape": 1.38693826674162,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 450,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.013461092070784001,
+        0.005504606833481614
+      ],
+      "test_smape": 1.6444951516516175,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 487,
+      "lags": 16,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.004226195532942404,
+        0.01761305478357472
+      ],
+      "test_smape": 3.233685327062656,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 525,
+      "lags": 16,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.02255745473856916,
+        0.015422549522062947
+      ],
+      "test_smape": 4.144335690233554,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 562,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.0386167542739977,
+        0.014799258687682122
+      ],
+      "test_smape": 2.2037248049430316,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 600,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.006990453662851055,
+        0.004878536528577431
+      ],
+      "test_smape": 2.6615438332084307,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 637,
+      "lags": 16,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.025757819245208112,
+        0.005596273159381322
+      ],
+      "test_smape": 4.885158588731207,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 675,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.02067618816333015,
+        0.005666119786169281
+      ],
+      "test_smape": 1.7954982754650117,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 712,
+      "lags": 8,
+      "width": 1.25,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.04641029255521503,
+        0.015018858762883293
+      ],
+      "test_smape": 4.1221374465772005,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 750,
+      "lags": 16,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.03139780856045167,
+        0.0031816579655605166
+      ],
+      "test_smape": 1.3296962233448624,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 787,
+      "lags": 16,
+      "width": 1.25,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.03512642724734153,
+        0.03436613234391835
+      ],
+      "test_smape": 4.565419990413141,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 825,
+      "lags": 8,
+      "width": 1.25,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.09103543910480888,
+        0.03660253144770116
+      ],
+      "test_smape": 8.855465235546006,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 862,
+      "lags": 16,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.037486329248747244,
+        0.014759991513670735
+      ],
+      "test_smape": 4.4042674272574,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 900,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.0030525956217181,
+        0.004881486821342568
+      ],
+      "test_smape": 4.678948356066788,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 937,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.013274799539055117,
+        0.0072873440117682715
+      ],
+      "test_smape": 1.2253515966644033,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 975,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.026727510260094182,
+        0.01510926506141447
+      ],
+      "test_smape": 2.3955974915715927,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 1012,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.020501267994476078,
+        0.012073644596581565
+      ],
+      "test_smape": 2.4250690348105715,
+      "footprint_bytes": 53576
+    },
+    {
+      "offset": 1050,
+      "lags": 16,
+      "width": 1.25,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.025869770709408935,
+        0.047012496019236474
+      ],
+      "test_smape": 7.666800047272019,
+      "footprint_bytes": 100104
+    },
+    {
+      "offset": 1087,
+      "lags": 8,
+      "width": 0.5,
+      "alpha": 1e-10,
+      "validation_smape": [
+        0.012488016286508228,
+        0.018666316052193953
+      ],
+      "test_smape": 4.157040981590481,
+      "footprint_bytes": 53576
+    }
+  ]
+}

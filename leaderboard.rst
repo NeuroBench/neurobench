@@ -121,7 +121,12 @@ The table below highlights the performance of various methods, emphasizing their
 +----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+
 | Method   | Accuracy | Footprint | Connection Sparsity | Activation Sparsity | Dense  | Eff_MACs  | Eff_ACs | Date Submitted|
 +==========+==========+===========+=====================+=====================+========+===========+=========+===============+
+| ClockRace| 11.59    | 4.20E5    | 0.000               | 0.753               | 1.59E6 | 1.29E6    | 0       | 2026-12-22    |
+| [#crmg]_ |          |           |                     |                     |        |           |         |               |
++----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+
 | LSTM     | 13.37    | 4.90E5    | 0.0                 | 0.530               | 6.03E4 | 6.03E4    | 0       | 2024-01-17    |
 +----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+
 | ESN      | 14.79    | 2.81E5    | 0.876               | 0.0                 | 3.52E4 | 4.37E3    | 0       | 2024-01-17    |
 +----------+----------+-----------+---------------------+---------------------+--------+-----------+---------+---------------+ 
+
+.. [#crmg] ClockRace (https://github.com/Hypersleep-ai/clockrace-neurobench): three race-level forecasters, 16 noisy streams each, forecast = mean of the 48 streams. Eff_MACs counts Linear layers; the race arithmetic adds 307200 multiply-accumulates per predicted point.

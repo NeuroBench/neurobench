@@ -86,6 +86,8 @@ The table below presents performance comparisons, including baseline models from
 +---------------------------------------------------------------------+-------+-------------------+-----------------------+---------------------+---------------------+---------+----------+---------+---------------+
 | Method                                                              | R^2   | Footprint (bytes) | Model Exec. Rate (Hz) | Connection Sparsity | Activation Sparsity | Dense   | Eff_MACs | Eff_ACs | Date Submitted|
 +---------------------------------------------------------------------+-------+-------------------+-----------------------+---------------------+---------------------+---------+----------+---------+---------------+
+| ClockRace [#crnhp]_                                                 | 0.714 | 4285272           | 250                   | 0.000               | 0.753               | 1082799 | 907832   | 0       | 2026-12-22    |
++---------------------------------------------------------------------+-------+-------------------+-----------------------+---------------------+---------------------+---------+----------+---------+---------------+
 | `AEGRU <https://arxiv.org/pdf/2410.22283>`__                        | 0.71  | 45500             | 250                   | TBC                 | TBC                 | 25100   | TBC      | TBC     | 2024-08-02    |
 +---------------------------------------------------------------------+-------+-------------------+-----------------------+---------------------+---------------------+---------+----------+---------+---------------+
 | `GRU-t1 <https://arxiv.org/pdf/2409.04428>`__                       | 0.707 | 352904N           | 250                   | 0.0                 | 0.0                 | 22342   | 8518     | 793     | 2024-08-02    |
@@ -102,6 +104,8 @@ The table below presents performance comparisons, including baseline models from
 | Baseline ANN                                                        | 0.593 | 20824             | 250                   | 0.0                 | 0.683               | 4704    | 3836     | 0       | 2024-01-17    |
 |                                                                     | 0.558 | 33496             | 250                   | 0.0                 | 0.668               | 7776    | 6103     | 0       | 2024-01-17    |
 +---------------------------------------------------------------------+-------+-------------------+-----------------------+---------------------+---------------------+---------+----------+---------+---------------+
+
+.. [#crnhp] ClockRace (https://github.com/Hypersleep-ai/clockrace-neurobench): spike traces, race levels with learned lag clocks and k-winner refiners, three decoders averaged per session. Dense and Eff_MACs count Linear layers; the race arithmetic adds 159120 multiply-accumulates per bin.
 
 The results from the `BioCas challenge <http://1.117.17.41/neural-decoding-grand-challenge/>`__ are averaged over all primate datasets. One sees that the R^2 score is higher for the submitted solutions compared to the baselines, with the best solution achieving an R^2 score of 0.698.
 Intersetingly, the tinyRSNN model is able to achieve near optimal performance with an extremely small number of operations.

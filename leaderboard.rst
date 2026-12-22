@@ -52,6 +52,10 @@ The table below compares methods in terms of accuracy, resource efficiency, and 
 +-----------+-----------------------------------+-----------+------------------+---------------------+---------------------+---------+--------------------+--------------------+---------------+
 | SNN-CL2N  | (93.48% / 86.93%)                 | 1.36E7    | 200              | 0.049               | 0.900               | 3.37E6  | 0                  | 3.39E5             | 2026-10-01    |
 +-----------+-----------------------------------+-----------+------------------+---------------------+---------------------+---------+--------------------+--------------------+---------------+
+| ClockRace | (98.61% / 94.18%)                 | 2.41E6    | 1                | 0.022               | 0.780               | 6.65E7  | 4.27E7 [#crkw]_    | 0                  | 2026-12-22    |
++-----------+-----------------------------------+-----------+------------------+---------------------+---------------------+---------+--------------------+--------------------+---------------+
+
+.. [#crkw] ClockRace: event-driven race levels with learned lag clocks and dormant class keys trained on virtual words (https://github.com/Hypersleep-ai/clockrace-neurobench). Eff_MACs counts Linear and Conv layers; the race arithmetic adds 3.56E6 multiply-accumulates per clip.
 
 .. _event-camera-benchmark:
 

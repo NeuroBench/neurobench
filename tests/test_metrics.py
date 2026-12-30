@@ -16,6 +16,7 @@ from neurobench.metrics.static import (
     ParameterCount,
     ConnectionSparsity,
 )
+from neurobench.metrics.manager.workload_manager import WorkloadMetricManager
 import tests.models.model_list as models
 import torch.nn as nn
 import unittest
@@ -508,3 +509,25 @@ class TestWorkloadMetrics(unittest.TestCase):
 #
 #
 # test_neuron_update_metric()
+
+
+class TestWorkloadMetricManager(unittest.TestCase):
+    def run_batches(self, metric, batches):
+        manager = WorkloadMetricManager([metric])
+        manager.initialize_metrics()
+        dataset_len = sum(len(targets) for _, targets in batches)
+        for preds, targets in batches:
+            data = (torch.zeros(len(targets), 1), targets)
+            manager.run_metrics(None, preds, data, len(targets), dataset_len)
+        return manager.results[metric.__name__]
+
+    def test_failed_metric_has_no_score(self):
+        good = (torch.full((4, 2), 5.0), torch.ones(4, 2))
+        bad = (torch.full((2,), 5.0), torch.ones(1, 2))  # batch dimension lost
+
+        for metric in (MSE, R2):
+            with self.subTest(metric=metric.__name__):
+                self.assertIsNotNone(self.run_batches(metric, [good, good]))
+                # whichever batch fails, the others must not hide it
+                for batches in ([bad, good], [good, bad], [good, bad, good]):
+                    self.assertIsNone(self.run_batches(metric, batches))

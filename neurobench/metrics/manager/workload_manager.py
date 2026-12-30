@@ -134,10 +134,15 @@ class WorkloadMetricManager:
 
         Returns:
             Dict: A dictionary where the keys are metric names and the values are the results of the metric calculations.
+                A metric that raised an error is reported as None.
 
         """
 
         for name, metric in self.metrics.items():
+            # A metric that failed on an earlier batch has no valid total
+            if self.results[name] is None:
+                continue
+
             try:
                 result = metric(model, preds, data)
 
@@ -150,6 +155,6 @@ class WorkloadMetricManager:
 
             except Exception as e:
                 print(f"Error running workload metric '{name}': {e}")
-                self.results[name] = 0.0  # Graceful fallback in case of errors
+                self.results[name] = None  # 0.0 would be a perfect score for MSE
 
         return self.results

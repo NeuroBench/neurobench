@@ -80,7 +80,10 @@ class NeuronHook(ABC):
                 self.post_fire_mem_potential.append(layer.mem)
 
         else:
-            self.activation_outputs.append(output)
+            # Some spiking layers (e.g. Norse) return (spikes, state): store only the spikes
+            self.activation_outputs.append(
+                output[0] if isinstance(output, tuple) else output
+            )
 
     # def empty_hook(self):
     #     """Deletes the contents of the hooks, but keeps the hook registered."""

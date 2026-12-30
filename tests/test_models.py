@@ -1,10 +1,34 @@
 from neurobench.models.torch_model import TorchModel
 from neurobench.models.snntorch_models import SNNTorchModel
+from neurobench.metrics.workload import ActivationSparsity
 
 import unittest
 import torch
+import torch.nn as nn
 
 from .models.model_list import SimpleCustomSNN, SimpleStepSNN, simple_RNN, simple_GRU
+
+try:
+    import norse.torch as norse
+except ImportError:
+    norse = None
+else:
+    from neurobench.models.norse_model import NorseModel
+
+
+def zero_fraction(tensor):
+    """Count the zeros directly, as reference value for the activation sparsity."""
+    return (tensor == 0).sum().item() / tensor.numel()
+
+
+def run_activation_sparsity(model, data):
+    """Run the model with hooks and return its output and activation sparsity."""
+    model.register_hooks()
+    with torch.no_grad():
+        output = model(data)
+    sparsity = ActivationSparsity()(model, output, None)
+    model.cleanup_hooks()
+    return output, sparsity
 
 
 class TestSNNTorchModel(unittest.TestCase):
@@ -170,3 +194,105 @@ class TestTorchModel(unittest.TestCase):
             hidden = torch.zeros(batch_size, 5)
             output = self.gru_model((x, hidden))
             self.assertEqual(output.shape, (batch_size, 5))
+
+
+class TupleReLU(nn.Module):
+    """Activation layer that returns a tuple (activations, state)."""
+
+    def forward(self, x):
+        return torch.relu(x), x
+
+
+class TestActivationOutputs(unittest.TestCase):
+    """Tests the activation sparsity of layers with tensor and tuple outputs."""
+
+    def setUp(self):
+        """Set up test data."""
+        torch.manual_seed(0)
+        self.x = torch.randn(4, 6)
+
+    def test_tensor_output(self):
+        """Test that the output of a layer returning a tensor is used unchanged."""
+        model = TorchModel(nn.Sequential(nn.Linear(6, 12), nn.ReLU()))
+        output, sparsity = run_activation_sparsity(model, self.x)
+        self.assertGreater(sparsity, 0.0)
+        self.assertAlmostEqual(sparsity, zero_fraction(output))
+
+    def test_tuple_output(self):
+        """Test that only the first element of a tuple output is used."""
+        model = TorchModel(nn.Sequential(nn.Linear(6, 12), TupleReLU()))
+        model.add_activation_module(TupleReLU)
+        output, sparsity = run_activation_sparsity(model, self.x)
+        self.assertGreater(sparsity, 0.0)
+        self.assertAlmostEqual(sparsity, zero_fraction(output[0]))
+
+
+class CellSNN(nn.Module):
+    """Network that runs a Norse cell over batch first data and returns its spikes."""
+
+    def __init__(self, cell):
+        super().__init__()
+        self.fc = nn.Linear(6, 12, bias=False)
+        self.cell = cell
+
+    def forward(self, x):
+        state = None
+        spikes = []
+        for step in range(x.shape[1]):
+            z, state = self.cell(self.fc(x[:, step]), state)
+            spikes.append(z)
+        return torch.stack(spikes, dim=1)
+
+
+@unittest.skipIf(norse is None, "Norse is not installed")
+class TestNorseModel(unittest.TestCase):
+    """Tests NorseModel class."""
+
+    def setUp(self):
+        """Set up test data."""
+        torch.manual_seed(0)
+        # (batch, timesteps, features), scaled up to make the neurons spike
+        self.x = 20 * torch.rand(4, 30, 6)
+
+    def test_sparsity_equals_spike_count(self):
+        """Test that the sparsity equals a direct spike count, also for recurrent
+        cells."""
+        for cell in (norse.LIFCell(), norse.LIFRecurrentCell(12, 12)):
+            with self.subTest(cell=type(cell).__name__):
+                spikes, sparsity = run_activation_sparsity(
+                    NorseModel(CellSNN(cell)), self.x
+                )
+                self.assertGreater(spikes.sum().item(), 0)
+                self.assertAlmostEqual(sparsity, zero_fraction(spikes))
+
+    def test_zero_input_gives_full_sparsity(self):
+        """Test that a network without spikes has an activation sparsity of 1."""
+        model = NorseModel(CellSNN(norse.LIFCell()))
+        _, sparsity = run_activation_sparsity(model, torch.zeros_like(self.x))
+        self.assertEqual(sparsity, 1.0)
+
+    def test_sequential_state(self):
+        """Test that only the spikes of a SequentialState network are returned."""
+        net = norse.SequentialState(nn.Linear(6, 12), norse.LIF())
+        # Norse layers expect time first
+        spikes, sparsity = run_activation_sparsity(
+            NorseModel(net), self.x.transpose(0, 1)
+        )
+        self.assertIsInstance(spikes, torch.Tensor)
+        self.assertGreater(spikes.sum().item(), 0)
+        self.assertAlmostEqual(sparsity, zero_fraction(spikes))
+
+    def test_leaky_integrator_is_not_an_activation_layer(self):
+        """Test that non-spiking leaky integrators are ignored."""
+        net = norse.SequentialState(
+            nn.Linear(6, 12), norse.LIF(), nn.Linear(12, 2), norse.LI()
+        )
+        layers = [layer["layer"] for layer in NorseModel(net).activation_layers()]
+        self.assertEqual(layers, [net[1]])
+
+    def test_net_is_in_eval_mode(self):
+        """Test that the wrapped network is set to eval mode on init."""
+        net = CellSNN(norse.LIFCell())
+        model = NorseModel(net)
+        self.assertFalse(net.training)
+        self.assertIs(model.__net__(), net)

@@ -1,6 +1,10 @@
 from neurobench.models.torch_model import TorchModel
 from neurobench.models.snntorch_models import SNNTorchModel
-from neurobench.metrics.workload import ActivationSparsity
+from neurobench.metrics.workload import (
+    ActivationSparsity,
+    MembraneUpdates,
+    SynapticOperations,
+)
 
 import unittest
 import torch
@@ -21,14 +25,19 @@ def zero_fraction(tensor):
     return (tensor == 0).sum().item() / tensor.numel()
 
 
-def run_activation_sparsity(model, data):
-    """Run the model with hooks and return its output and activation sparsity."""
+def run_metric(model, data, metric):
+    """Run the model with hooks and return its output and the metric."""
     model.register_hooks()
     with torch.no_grad():
         output = model(data)
-    sparsity = ActivationSparsity()(model, output, None)
+    result = metric(model, output, (data, None))
     model.cleanup_hooks()
-    return output, sparsity
+    return output, result
+
+
+def run_activation_sparsity(model, data):
+    """Run the model with hooks and return its output and activation sparsity."""
+    return run_metric(model, data, ActivationSparsity())
 
 
 class TestSNNTorchModel(unittest.TestCase):
@@ -244,6 +253,21 @@ class CellSNN(nn.Module):
         return torch.stack(spikes, dim=1)
 
 
+class LayerSNN(nn.Module):
+    """Network that runs a Norse layer, which loops over time itself, over batch first
+    data and returns its spikes."""
+
+    def __init__(self, fc, layer):
+        super().__init__()
+        self.fc = fc
+        self.layer = layer
+
+    def forward(self, x):
+        # Norse layers expect time first
+        spikes, _ = self.layer(self.fc(x).transpose(0, 1))
+        return spikes.transpose(0, 1)
+
+
 @unittest.skipIf(norse is None, "Norse is not installed")
 class TestNorseModel(unittest.TestCase):
     """Tests NorseModel class."""
@@ -300,3 +324,79 @@ class TestNorseModel(unittest.TestCase):
         """Test that __net__ returns the original network."""
         net = CellSNN(norse.LIFCell())
         self.assertIs(NorseModel(net).__net__(), net)
+
+    def test_membrane_updates_equal_voltage_changes(self):
+        """Test that the membrane updates equal a direct count of voltage changes."""
+        cells = (
+            norse.LIFCell(),
+            norse.LIFRefracCell(),
+            norse.LICell(),
+            norse.LIFMCRecurrentCell(12, 12),
+        )
+        for cell in cells:
+            with self.subTest(cell=type(cell).__name__):
+                net = CellSNN(cell)
+                expected = 0
+                state = voltage = None
+                with torch.no_grad():
+                    for step in range(self.x.shape[1]):
+                        _, state = cell(net.fc(self.x[:, step]), state)
+                        # refractory cells keep the voltage in state.lif
+                        new_voltage = getattr(state, "lif", state).v
+                        if voltage is None:
+                            # the first step counts as an update of all neurons
+                            expected += new_voltage.numel()
+                        else:
+                            expected += (new_voltage != voltage).sum().item()
+                        voltage = new_voltage
+
+                _, updates = run_metric(NorseModel(net), self.x, MembraneUpdates())
+                self.assertEqual(updates, expected / self.x.shape[0])
+
+    def test_synaptic_operations_of_recurrent_weights(self):
+        """Test that the weights inside a recurrent cell are counted."""
+        batch, steps, _ = self.x.shape
+        for cell in (norse.LIFRecurrentCell(12, 12), norse.LIFMCRecurrentCell(12, 12)):
+            with self.subTest(cell=type(cell).__name__):
+                spikes, synops = run_metric(
+                    NorseModel(CellSNN(cell)), self.x, SynapticOperations()
+                )
+                # the input of both the linear layer and the cell is dense
+                self.assertEqual(synops["Effective_MACs"], steps * (6 * 12 + 12 * 12))
+                # each spike, except in the last step, reaches the 11 other neurons
+                recurrent_spikes = spikes[:, :-1].sum().item()
+                self.assertGreater(recurrent_spikes, 0)
+                self.assertEqual(synops["Effective_ACs"], recurrent_spikes * 11 / batch)
+                self.assertEqual(synops["Dense"], steps * (6 * 12 + 2 * 12 * 12))
+
+    def test_layer_equals_cell(self):
+        """Test that a layer that loops over time gives the same results as its cell."""
+        cell = norse.LIFRecurrentCell(12, 12)
+        layer = norse.LIFRecurrent(
+            12,
+            12,
+            input_weights=cell.input_weights,
+            recurrent_weights=cell.recurrent_weights,
+        )
+        cell_net = CellSNN(cell)
+        layer_net = LayerSNN(cell_net.fc, layer)
+        for metric in (ActivationSparsity, MembraneUpdates, SynapticOperations):
+            with self.subTest(metric=metric.__name__):
+                _, expected = run_metric(NorseModel(cell_net), self.x, metric())
+                _, result = run_metric(NorseModel(layer_net), self.x, metric())
+                self.assertEqual(result, expected)
+
+    def test_hooks_are_removed(self):
+        """Test that the Norse layer is unchanged after the hooks are removed."""
+        # LIFMC cells are recorded with their forward instead of their activation
+        for cell in (norse.LIFCell(), norse.LIFMCRecurrentCell(12, 12)):
+            model = NorseModel(CellSNN(cell))
+            original = dict(vars(cell))
+            for remove_hooks in (model.close_hooks, model.cleanup_hooks):
+                with self.subTest(
+                    cell=type(cell).__name__, method=remove_hooks.__name__
+                ):
+                    model.register_hooks()
+                    self.assertNotEqual(vars(cell), original)
+                    remove_hooks()
+                    self.assertEqual(vars(cell), original)

@@ -20,6 +20,7 @@ llvmlite = ">=0.40.1"
 snntorch = {version = ">=0.7.0"}
 jitcdde = {version = "^1.8.1", optional = true}
 tonic = { version = "^1.4.0", optional = true }
+norse = { version = "^1.1.0", optional = true, python = "!=3.14.1" } # torchvision, required by norse, does not support python 3.14.1
 
 [tool.poetry.group.dev]
 optional = true
@@ -46,6 +47,7 @@ pre-commit = "3.8.0"
 [tool.poetry.extras]
 mackey-glass = ["jitcdde"]
 dvs = ["tonic"]
+norse = ["norse"]
 
 [tool.black]
 exclude = '/examples/'

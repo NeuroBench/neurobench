@@ -27,7 +27,8 @@ class SMAPE(WorkloadMetric):
 
         """
 
-        smape = 200 * torch.mean(
-            torch.abs(preds - data[1]) / (torch.abs(preds) + torch.abs(data[1]))
-        )
+        error = torch.abs(preds - data[1])
+        scale = torch.abs(preds) + torch.abs(data[1])
+        # 0/0 is a correct prediction of zero, not a diverged one
+        smape = 200 * torch.mean((error / scale).masked_fill(scale == 0, 0.0))
         return torch.nan_to_num(smape, nan=200.0).item()

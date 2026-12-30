@@ -180,6 +180,23 @@ class TestWorkloadMetrics(unittest.TestCase):
 
         self.assertEqual(round(self.smape(model, preds, data), 3), round(correct, 3))
 
+    def test_sMAPE_zero_target_and_prediction(self):
+        model = SNNTorchModel(self.dummy_net)
+        inputs = torch.randn(4)
+        targets = torch.tensor([0.0, 1.0, 2.0, 0.0])
+
+        # a correct prediction of zero is not an error
+        self.assertEqual(self.smape(model, targets.clone(), (inputs, targets)), 0.0)
+
+        # it still counts as a data point: only the 3.0 against 1.0 is wrong
+        preds = torch.tensor([0.0, 3.0, 2.0, 0.0])
+        self.assertAlmostEqual(self.smape(model, preds, (inputs, targets)), 25.0)
+
+        # diverged predictions keep the upper bound
+        for bad in (float("nan"), float("inf")):
+            preds = torch.tensor([0.0, bad, 2.0, 0.0])
+            self.assertEqual(self.smape(model, preds, (inputs, targets)), 200.0)
+
     def test_r2(self):
         # dummy model
         model = SNNTorchModel(self.dummy_net)

@@ -14,3 +14,4 @@ The sMAPE metric has a bounded range of :math:`[0, 200]`, thus diverging predict
 
 Implementation Notes
 --------------------
+A data point where both the target and the prediction are zero has an error of 0.

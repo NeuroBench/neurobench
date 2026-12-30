@@ -293,6 +293,10 @@ class TestNorseModel(unittest.TestCase):
     def test_net_is_in_eval_mode(self):
         """Test that the wrapped network is set to eval mode on init."""
         net = CellSNN(norse.LIFCell())
-        model = NorseModel(net)
+        NorseModel(net)
         self.assertFalse(net.training)
-        self.assertIs(model.__net__(), net)
+
+    def test_net_returns_underlying_network(self):
+        """Test that __net__ returns the original network."""
+        net = CellSNN(norse.LIFCell())
+        self.assertIs(NorseModel(net).__net__(), net)

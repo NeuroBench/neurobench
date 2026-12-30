@@ -8,8 +8,14 @@ NON_SPIKING_LAYERS = (LI, LICell, LIBoxCell)
 
 
 class NorseModel(NeuroBenchModel):
-    """The NorseModel class wraps a Norse network and ensures that its spiking layers
-    are recognized by downstream NeuroBench components."""
+    """
+    The NorseModel class wraps a Norse network and ensures that its spiking layers are
+    recognized by downstream NeuroBench components.
+
+    Leaky integrators (LI, LICell, LIBoxCell) output membrane voltages, not spikes, so
+    they are never counted as activation layers.
+
+    """
 
     def __init__(self, net):
         """

@@ -80,7 +80,7 @@ class NeuronHook(ABC):
                 self.post_fire_mem_potential.append(layer.mem)
 
         else:
-            # Some spiking layers (e.g. Norse) return (spikes, state): store only the spikes
+            # Some layers (e.g. Norse) return (spikes, state): store only the spikes
             self.activation_outputs.append(
                 output[0] if isinstance(output, tuple) else output
             )

@@ -45,7 +45,7 @@ NeuroBench contains the following sections:
    * - `neurobench.datasets <https://neurobench.readthedocs.io/en/latest/neurobench.datasets.html>`__
      - Neurobench benchmark datasets
    * - `neurobench.models <https://neurobench.readthedocs.io/en/latest/neurobench.models.html>`__
-     - Neurobench framework for Torch and SNNTorch models
+     - Neurobench framework for Torch, SNNTorch and Norse models
    * - `neurobench.preprocessing <https://neurobench.readthedocs.io/en/latest/neurobench.preprocessing.html>`__
      - Pre-processing of data, conversion to spikes
    * - `neurobench.postprocessing <https://neurobench.readthedocs.io/en/latest/neurobench.postprocessing.html>`__
@@ -59,6 +59,13 @@ Install from PyPI:
 ::
 
    pip install neurobench
+
+To benchmark `Norse <https://github.com/norse/norse>`__ networks with ``neurobench.models.norse_model.NorseModel``,
+install the optional dependency:
+
+::
+
+   pip install "neurobench[norse]"
 
 Benchmarks
 ----------

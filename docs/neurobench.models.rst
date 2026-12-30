@@ -16,3 +16,13 @@ SNNTorch Models
     :members:
     :undoc-members:
     :show-inheritance:
+
+Norse Models
+^^^^^^^^^^^^
+Requires the optional dependency Norse: ``pip install "neurobench[norse]"``.
+
+.. automodule:: neurobench.models.norse_model
+    :special-members: __init__, __call__, __net__
+    :members:
+    :undoc-members:
+    :show-inheritance:

@@ -32,7 +32,13 @@ exclude_patterns = ["_build", "Thumbs.db", ".DS_Store"]
 
 master_doc = "index"
 
-autodoc_mock_imports = ["torch", "torchaudio", "metavision_ml", "pytorch_lightning"]
+autodoc_mock_imports = [
+    "torch",
+    "torchaudio",
+    "metavision_ml",
+    "pytorch_lightning",
+    "norse",
+]
 todo_include_todos = True
 
 autodoc_default_options = {
